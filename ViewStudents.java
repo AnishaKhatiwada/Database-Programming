@@ -1,21 +1,19 @@
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
-// Retrieve Student Records from the Database
 public class ViewStudents {
-    static final String URL = "jdbc:mysql://localhost:3306/college_db";
-    static final String USER = "root";
-    static final String PASSWORD = "your_password";
-
     public static void main(String[] args) {
-        String sql = "SELECT * FROM Student";
+        try {
+            Connection con = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3307/college_db",
+                "root",
+                "0000"
+            );
 
-        try (Connection con = DriverManager.getConnection(URL, USER, PASSWORD);
-             Statement stmt = con.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+            Statement stmt = con.createStatement();
+
+            String sql = "SELECT * FROM Student";
+
+            ResultSet rs = stmt.executeQuery(sql);
 
             while (rs.next()) {
                 System.out.println(
@@ -26,8 +24,9 @@ public class ViewStudents {
                 );
             }
 
+            con.close();
         } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
+            System.out.println(e.getMessage());
         }
     }
 }

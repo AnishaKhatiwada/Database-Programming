@@ -6,3 +6,13 @@ JDBC (Java Database Connectivity) allows a Java program to communicate with a re
 
 *Objective
 Connect a Java application to the MySQL database using JDBC.
+
+
+
+
+DriverManager → manages JDBC drivers
+getConnection() → establishes connection with database
+URL → tells Java which database to connect to
+USER → database username
+PASSWORD → database password
+Connection con → stores the established connection

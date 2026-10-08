@@ -1,27 +1,27 @@
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 
-// Create a Database Table
 public class CreateStudentTable {
-    static final String URL = "jdbc:mysql://localhost:3306/college_db";
+    static final String URL = "jdbc:mysql://localhost:3307/college_db";
     static final String USER = "root";
-    static final String PASSWORD = "your_password";
+    static final String PASSWORD = "0000";
 
     public static void main(String[] args) {
-        String sql = "CREATE TABLE IF NOT EXISTS Student (" +
-                     "student_id INT PRIMARY KEY, " +
-                     "name VARCHAR(50), " +
-                     "address VARCHAR(100), " +
-                     "faculty VARCHAR(50))";
+        try {
+            Connection con = DriverManager.getConnection(URL, USER, PASSWORD);
 
-        try (Connection con = DriverManager.getConnection(URL, USER, PASSWORD);
-             Statement stmt = con.createStatement()) {
+            Statement stmt = con.createStatement();
+
+            String sql = "CREATE TABLE Student (" +
+                         "student_id INT PRIMARY KEY, " +
+                         "name VARCHAR(50), " +
+                         "address VARCHAR(100), " +
+                         "faculty VARCHAR(50))";
 
             stmt.executeUpdate(sql);
-            System.out.println("Student table created successfully.");
 
+            System.out.println("Table created successfully.");
+
+            con.close();
         } catch (SQLException e) {
             System.out.println("Error: " + e.getMessage());
         }
